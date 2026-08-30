@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProcrastiNation™ - World's #1 Time Wasting Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        /* Premium Navigation */
+        .navbar {
+            background: #1a1a2e;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            animation: rotate 3s infinite linear;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo-text span {
+            color: #ffd93d;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #ffd93d;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            padding: 12px 24px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 50px,
+                rgba(255,255,255,0.03) 50px,
+                rgba(255,255,255,0.03) 100px
+            );
+            animation: moveBackground 20s infinite linear;
+        }
+
+        @keyframes moveBackground {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-50%, -50%); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .hero-badge {
+            background: rgba(255, 217, 61, 0.9);
+            color: #1a1a2e;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: #ccc;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ffd93d;
+            border: 2px solid #ffd93d;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+        }
+
+        .btn-secondary:hover {
+            background: #ffd93d;
+            color: #1a1a2e;
+            transform: translateY(-5px);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: white;
+            padding: 80px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .funny-stats {
+            animation: bounceIn 2s;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 5%;
+            background: #f5f5f5;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: #1a1a2e;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            font-size: 1.2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: wiggle 3s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #1a1a2e;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: #1a1a2e;
+            padding: 80px 5%;
+            color: white;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            margin: 20px;
+            max-width: 400px;
+        }
+
+        .testimonial-card .quote {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .testimonial-card .author {
+            font-weight: bold;
+            color: #ffd93d;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            padding: 80px 5%;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0a0a;
+            padding: 40px 5%;
+            text-align: center;
+            color: #888;
+        }
+
+        .footer p {
+            margin: 10px 0;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+            animation: slideUp 0.5s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: #1a1a2e;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 3rem;
+            animation: float 4s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">⏰</div>
+            <div class="logo-text">Procrasti<span>Nation</span>™</div>
+        </div>
+        <ul class="nav-links">
+            <li><a onclick="showAlert('Solutions')">Solutions</a></li>
+            <li><a onclick="showAlert('Products')">Products</a></li>
+            <li><a onclick="showAlert('Pricing')">Pricing</a></li>
+            <li><a onclick="showAlert('Resources')">Resources</a></li>
+            <li><a onclick="showAlert('Contact')">Contact</a></li>
+        </ul>
+        <a href="#" class="cta-button" onclick="showModal('You have successfully scheduled a FREE consultation for tomorrow! (Which you will probably reschedule)')">Get Started</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-element" style="top: 20%; left: 10%;">🛋️</div>
+        <div class="floating-element" style="top: 60%; right: 15%; animation-delay: 1s;">📱</div>
+        <div class="floating-element" style="top: 30%; right: 30%; animation-delay: 2s;">🍕</div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">🌍 Trusted by 0+ Fortune 500 Companies</div>
+            <h1>We Revolutionize<br><span class="highlight">Time Wasting</span></h1>
+            <p>At ProcrastiNation, we don't just waste time - we optimize it. Our cutting-edge solutions help you achieve maximum unproductivity with minimum effort.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary" onclick="showModal('🎉 Congratulations! You have started your FREE trial! Expect absolutely nothing to happen.')">Start Free Trial</a>
+                <a href="#" class="btn-secondary" onclick="showModal('📞 Our sales team will call you... eventually. Maybe.')">Request Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item funny-stats">
+            <h3>99.9%</h3>
+            <p>Success Rate in Procrastination</p>
+        </div>
+        <div class="stat-item funny-stats" style="animation-delay: 0.5s;">
+            <h3>0</h3>
+            <p>Projects Completed Since 2015</p>
+        </div>
+        <div class="stat-item funny-stats" style="animation-delay: 1s;">
+            <h3>∞</h3>
+            <p>Hours Wasted Globally</p>
+        </div>
+        <div class="stat-item funny-stats" style="animation-delay: 1.5s;">
+            <h3>500M+</h3>
+            <p>Deadlines Missed</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <h2 class="section-title">Our Premium Solutions</h2>
+        <p class="section-subtitle">Cutting-edge technology for cutting-edge laziness</p>
+        
+        <div class="services-grid">
+            <div class="service-card" onclick="showModal('🤖 AI Procrastination Assistant™ - Uses artificial intelligence to find new and innovative ways to avoid your responsibilities. Pre-installed with 10,000+ excuses.')">
+                <div class="service-icon">🤖</div>
+                <h3>AI Procrastination Assistant™</h3>
+                <p>Advanced AI that generates perfect excuses for any occasion. "My dog ate my laptop" is so 2020.</p>
+            </div>
+            
+            <div class="service-card" onclick="showModal('📉 Productivity Decliner Pro™ - Our best-selling software that makes your computer 47% slower. Perfect for those who think things happen too fast.')">
+                <div class="service-icon">📉</div>
+                <h3>Productivity Decliner Pro™</h3>
+                <p>Enterprise-grade software that slows down your computer by 47%. Because efficiency is overrated.</p>
+            </div>
+            
+            <div class="service-card" onclick="showModal('🎮 Distraction Cloud™ - Unlimited cloud storage for your distractions. Store up to 10TB of cat videos, memes, and pointless browsing history.')">
+                <div class="service-icon">🎮</div>
+                <h3>Distraction Cloud™</h3>
+                <p>Unlimited storage for all your distractions. 10TB of cat videos? We've got you covered.</p>
+            </div>
+            
+            <div class="service-card" onclick="showModal('☕ Coffee Break Optimizer™ - Analyzes your work patterns to suggest the perfect times for 47-minute coffee breaks. Research shows you need one every 10 minutes.')">
+                <div class="service-icon">☕</div>
+                <h3>Coffee Break Optimizer™</h3>
+                <p>Machine learning algorithms that suggest the perfect times for your 47th coffee break of the day.</p>
+            </div>
+            
+            <div class="service-card" onclick="showModal('😴 Meeting Scheduler of Doom™ - Automatically schedules 3-hour meetings with no agenda at the worst possible times. Includes "This could have been an email" guarantee.')">
+                <div class="service-icon">😴</div>
+                <h3>Meeting Scheduler of Doom™</h3>
+                <p>Automatically schedules 3-hour meetings with no agenda. Includes "This could have been an email" guarantee.</p>
+            </div>
+            
+            <div class="service-card" onclick="showModal('📱 Social Media Black Hole™ - Advanced algorithms that ensure you spend minimum 4 hours a day on social media. Infinite scroll feature included FREE!')">
+                <div class="service-icon">📱</div>
+                <h3>Social Media Black Hole™</h3>
+                <p>Guaranteed to make you spend 4+ hours on social media. Infinite scroll feature included FREE!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2 class="section-title" style="color: white; text-align: center;">What Our Clients Say</h2>
+        
+        <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+            <div class="testimonial-card">
+                <div class="quote">"I haven't completed a single project since we started using ProcrastiNation. It's revolutionary!"</div>
+                <div class="author">- CEO, Major Tech Company</div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="quote">"My productivity dropped by 500% in the first week. I've never been happier."</div>
+                <div class="author">- Senior VP, Global Corporation</div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="quote">"We fired our entire R&D team and replaced them with this website. Best decision ever."</div>
+                <div class="author">- Founder, Unicorn Startup</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Do Absolutely Nothing?</h2>
+        <p style="font-size: 1.3rem; margin-bottom: 30px;">Join millions of professionals who have chosen to waste their time with us.</p>
+        <a href="#" class="btn-primary" onclick="showModal('🎊 Welcome to ProcrastiNation! Your account will be ready... eventually. Check back in 3-5 business years.')">Get Started Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 ProcrastiNation™ - All Rights Reserved (But we're too lazy to enforce them)</p>
+        <p>Terms of Service | Privacy Policy | FAQ | Careers (We never check applications)</p>
+        <p style="margin-top: 20px; font-style: italic;">"We put the 'pro' in procrastination"</p>
+        <p style="color: #555; margin-top: 20px;">🏆 Awarded "Best Company to Avoid Work" - 2023, 2024</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: 20px;">🎭</div>
+            <h2 style="margin-bottom: 20px;">Important Message</h2>
+            <p id="modal-text" style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 30px;"></p>
+            <button class="close-modal" onclick="closeModal()">I Understand (Maybe)</button>
+        </div>
+    </div>
+
+    <script>
+        function showModal(text) {
+            document.getElementById('modal-text').textContent = text;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function showAlert(page) {
+            showModal('🚧 The ' + page + ' page is under construction. Our development team is busy procrastinating. Please check back... never.');
+        }
+
+        // Close modal on click outside
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Random funny console messages
+        console.log('%c🚀 ProcrastiNation™', 'font-size: 30px; color: #ff6b6b; font-weight: bold;');
+        console.log('%cWe are hiring! (But we will forget to review your application)', 'font-size: 15px; color: #ffd93d;');
+        console.log('%cWarning: This website may cause extreme unproductivity', 'font-size: 15px; color: #4ecdc4;');
+        
+        // Funny loading messages
+        const loadingMessages = [
+            'Loading... just kidding, we are too lazy to load',
+            'Please wait while we procrastinate on loading this page',
+            'Loading... approximately 3-5 business days remaining',
+            'We would load faster if we cared',
+            'Downloading more RAM...',
+            'Consulting with the time-wasting committee...'
+        ];
+
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                console.log('%c🎉 Page loaded! That was exhausting.', 'font-size: 20px; color: #ff6b6b;');
+            }, 2000);
+        });
+
+        // Easter egg - type "procrastinate" anywhere
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'p') {
+                setTimeout(() => {
+                    showModal('🎁 You found the secret! Your reward: Absolutely nothing! Congratulations!');
+                }, 500);
+            }
+        });
+
+        // Random emoji shower on click
+        document.addEventListener('click', function(e) {
+            const emojis = ['🎉', '🎊', '🎈', '💤', '🛋️', '📺', '🍕', '☕'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            const floatingEmoji = document.createElement('div');
+            floatingEmoji.textContent = randomEmoji;
+            floatingEmoji.style.cssText = `
+                position: fixed;
+                left: ${e.clientX}px;
+                top: ${e.clientY}px;
+                font-size: 2rem;
+                pointer-events: none;
+                z-index: 9999;
+                animation: floatAway 2s ease-out forwards;
+            `;
+            
+            document.body.appendChild(floatingEmoji);
+            
+            setTimeout(() => {
+                floatingEmoji.remove();
+            }, 2000);
+        });
+
+        // Add floatAway animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatAway {
+                0% { transform: translate(0, 0) scale(1); opacity: 1; }
+                100% { transform: translate(${Math.random() * 100 - 50}px, -200px) scale(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
